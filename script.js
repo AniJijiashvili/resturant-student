@@ -1,7 +1,10 @@
 let section = document.getElementById("sectionnn");
 let nav = document.querySelector("nav");
+let currentCategoryId = null;
 
 function getAll() {
+    currentCategoryId = null;
+
   fetch("https://restaurant.stepprojects.ge/api/Products/GetAll")
     .then((response) => response.json())
     .then((data) => {
@@ -9,7 +12,7 @@ function getAll() {
       data.forEach((item) => {
         section.innerHTML += cartPrint(item);
       });
-      setupBasket()
+      setupBasket();
     });
 }
 
@@ -36,72 +39,67 @@ function cartPrint(product) {
 
 getAll();
 
-
 fetch("https://restaurant.stepprojects.ge/api/Categories/GetAll")
-.then(response=> response.json())
-.then(categories => {
-    categories.forEach(category=>{
-        nav.innerHTML += `
+  .then((response) => response.json())
+  .then((categories) => {
+    categories.forEach((category) => {
+      nav.innerHTML += `
         <button onclick="filtrationFunk(${category.id})"> ${category.name}</button>
-        `
-    })
+        `;
+    });
+  });
 
-})
+function filtrationFunk(id) {
+    currentCategoryId = id;
 
-function filtrationFunk(id){
-    fetch(`https://restaurant.stepprojects.ge/api/Categories/GetCategory/${id}`)
-    .then(response=>response.json())
-    .then(some=>{
-        section.innerHTML=""; 
-        some.products.forEach(item=>{
-            section.innerHTML+=cartPrint(item)
-        })
-              setupBasket()
-
-    })
+  fetch(`https://restaurant.stepprojects.ge/api/Categories/GetCategory/${id}`)
+    .then((response) => response.json())
+    .then((some) => {
+      section.innerHTML = "";
+      some.products.forEach((item) => {
+        section.innerHTML += cartPrint(item);
+      });
+      setupBasket();
+    });
 }
 
+function filter() {
+  let vegetarian = document.getElementById("vegetarian").checked;
+  let nuts = document.getElementById("nuts").checked;
+  let spiciness = document.getElementById("spiciness").value;
 
-function filter(){
-    let vegetarian = document.getElementById("vegetarian").checked;
-    let nuts = document.getElementById("nuts").checked;
-    let spiciness = document.getElementById("spiciness").value;
+  let url = `https://restaurant.stepprojects.ge/api/Products/GetFiltered?`;
 
-    let url = `https://restaurant.stepprojects.ge/api/Products/GetFiltered?`;
+ url += `vegeterian=${vegetarian}&nuts=${nuts}&`;
+ if (spiciness !== "") {
+  url += `spiciness=${spiciness}&`;
+}
+    if (currentCategoryId) url += `categoryId=${currentCategoryId}`;
 
-    if(vegetarian){
-        url +=`vegeterian=true&`
-    }
-    if(nuts){
-        url+=`nuts=true&`
-    }
-    if(spiciness !==""){
-        url+= `spiciness=${spiciness}`
-    }
-    fetch(url)
-    .then(res =>res.json())
-    .then(data=>{
-        section.innerHTML=""; 
-        data.forEach(item=>{
-            section.innerHTML+=cartPrint(item)
-        })
-    })
+  fetch(url)
+    .then((res) => res.json())
+    .then((data) => {
+      section.innerHTML = "";
+      data.forEach((item) => {
+        section.innerHTML += cartPrint(item);
+      });
+    });
 }
 
-function reset(){
-    
+function reset() {
+  document.getElementById("vegetarian").checked = false;
+  document.getElementById("nuts").checked = false;
+  document.getElementById("spiciness").value = "";
+    document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
+  document.querySelector("nav button:first-child").classList.add("active");
+  getAll();
 }
-
-//კალათა
-
-
-
 function setupBasket() {
   const buttons = document.querySelectorAll(".add-to-basket");
 
-  buttons.forEach(button => {
+  buttons.forEach((button) => {
     button.addEventListener("click", async (e) => {
-      const card = e.target.closest('.card');
+      const card = e.target.closest(".card");
       const productId = parseInt(card.dataset.id);
       const pricePerUnit = parseFloat(card.dataset.price);
       const quantityInput = card.querySelector(".quantity-input");
@@ -110,19 +108,24 @@ function setupBasket() {
       const payload = {
         productId,
         quantity,
-        price: quantity * pricePerUnit
+        price: quantity * pricePerUnit,
       };
 
       try {
-        const basketRes = await fetch("https://restaurant.stepprojects.ge/api/Baskets/GetAll", {
-          method: "GET",
-          headers: {
-            accept: "text/plain"
-          }
-        });
+        const basketRes = await fetch(
+          "https://restaurant.stepprojects.ge/api/Baskets/GetAll",
+          {
+            method: "GET",
+            headers: {
+              accept: "text/plain",
+            },
+          },
+        );
 
         const basketItems = await basketRes.json();
-        const existingItem = basketItems.find(item => item.product.id === productId);
+        const existingItem = basketItems.find(
+          (item) => item.product.id === productId,
+        );
 
         let endpoint = "";
         let method = "";
@@ -131,12 +134,13 @@ function setupBasket() {
         if (existingItem) {
           payload.quantity += existingItem.quantity;
           payload.price = payload.quantity * pricePerUnit;
-          endpoint = "https://restaurant.stepprojects.ge/api/Baskets/UpdateBasket";
+          endpoint =
+            "https://restaurant.stepprojects.ge/api/Baskets/UpdateBasket";
           method = "PUT";
           successMessage = "რაოდენობა განახლდა კალათაში";
-
         } else {
-          endpoint = "https://restaurant.stepprojects.ge/api/Baskets/AddToBasket";
+          endpoint =
+            "https://restaurant.stepprojects.ge/api/Baskets/AddToBasket";
           method = "POST";
           successMessage = "პროდუქტი დაემატა კალათაში";
         }
@@ -144,10 +148,10 @@ function setupBasket() {
         const res = await fetch(endpoint, {
           method: method,
           headers: {
-            'Content-Type': 'application/json',
-            'accept': "text/plain"
+            "Content-Type": "application/json",
+            accept: "text/plain",
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
         });
 
         if (res.ok) {
@@ -163,16 +167,12 @@ function setupBasket() {
   });
 }
 
-setupBasket()
-// თუ ეს პროდუქტი არსებობს {
-//     რაოდენობა უნდა გაიზარდოს------put
-// }else {
-//     ეს პროფუქტი დაემატოს ბაზაში ------- post 
-// }
+setupBasket();
 
 
-
-// get- ბაზიდან ინფორმაციის წამოღება, ნახო რა არის ბაზაში
-// post -ბაზაში ინფორმაციის დამატება
-// put- დაკორექტირება
-// delete- წაშლა 
+nav.addEventListener("click", (e) => {
+  if (e.target.tagName === "BUTTON") {
+    document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
+    e.target.classList.add("active");
+  }
+});

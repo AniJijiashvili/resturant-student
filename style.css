@@ -4,79 +4,229 @@
   box-sizing: border-box;
 }
 
+body {
+  background-color: #f4f1eb;
+  font-family: Arial, sans-serif;
+}
+
 .header {
   width: auto;
   height: 52vh;
   background-image: url(inner_banner.jpg);
+  background-size: cover;
+  background-position: center;
 }
-.section1 {
-  width: 18vw;
-  height: 30vw;
-  background-color: rgb(225, 221, 221);
-  border-radius: 5px;
-}
-section {
-  max-width: 1200px;
-  margin: 50px auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-.main {
-  display: flex;
-}
-.p1 {
-  color: white;
-  font-size: 30px;
-}
+
 .head {
   display: flex;
   justify-content: space-around;
+  align-items: center;
+  padding: 16px;
 }
+
 .online {
   width: 60vw;
   overflow: hidden;
 }
+
 .p1 {
+  color: white;
+  font-size: 30px;
   animation-name: online;
   animation-iteration-count: infinite;
   animation-duration: 12s;
   animation-delay: 1s;
   position: relative;
 }
-@keyframes online {
-  0% {
-    left: -500px;
-  }
 
-  100% {
-    left: 1000px;
-  }
+@keyframes online {
+  0% { left: -500px; }
+  100% { left: 1000px; }
 }
 
-/* From Uiverse.io by chase2k25 */
-/* Button Container */
+.main {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+}
+
+.section1 {
+  width: 220px;
+  min-width: 220px;
+  background-color: #fff8f0;
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid #e0d5c5;
+  height: fit-content;
+}
+
+.section1 p {
+  font-size: 18px;
+  font-weight: bold;
+  color: #5c4033;
+  margin-bottom: 12px;
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter label {
+  color: #444;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter select {
+  width: 100%;
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background-color: white;
+}
+
+.filter button {
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.filter button:first-of-type {
+  background-color: #5c4033;
+  color: white;
+}
+
+.filter button:last-of-type {
+  background-color: #e0d5c5;
+  color: #5c4033;
+}
+
+.restaurant-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 16px;
+}
+
+nav button {
+  padding: 10px 18px;
+  border: 1px solid #deb887;
+  border-radius: 20px;
+  background-color: white;
+  color: #5c4033;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+nav button:hover {
+  background-color: #f5deb3;
+}
+
+nav button.active {
+  background-color: #5c4033;
+  color: white;
+  border-color: #5c4033;
+}
+
+#sectionnn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  width: 240px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e0d5c5;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  transform: translateY(-3px);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 12px;
+}
+
+.card-title {
+  color: #5c4033;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.card-text {
+  color: #777;
+  font-size: 14px;
+}
+
+.card p {
+  font-size: 13px;
+  color: #555;
+  margin: 4px 0;
+}
+
+.quantity-input {
+  margin: 10px 0;
+  width: 80px;
+}
+
+.add-to-basket {
+  width: 100%;
+  padding: 8px;
+  background-color: #5c4033;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.add-to-basket:hover {
+  background-color: #deb887;
+  color: #5c4033;
+}
+
 .wooden-cart-button {
   position: relative;
   display: inline-flex;
   align-items: center;
   padding: 15px 30px;
   border: none;
-  background: linear-gradient(
-    to bottom,
-    #f5deb3,
-    #deb887
-  ); /* Lighter wood color */
+  background: linear-gradient(to bottom, #f5deb3, #deb887);
   border-radius: 25px;
-  box-shadow: inset 0 5px 10px rgba(255, 255, 255, 0.5),
-    inset 0 -5px 10px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 5px 10px rgba(255,255,255,0.5),
+    inset 0 -5px 10px rgba(0,0,0,0.2), 0 5px 15px rgba(0,0,0,0.3);
   cursor: pointer;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   transform: perspective(500px) rotateX(5deg);
   transform-style: preserve-3d;
 }
 
-/* Wood grain texture */
 .wooden-cart-button::before {
   content: "";
   position: absolute;
@@ -84,13 +234,7 @@ section {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    45deg,
-    rgba(139, 90, 43, 0.1) 25%,
-    transparent 25%,
-    transparent 75%,
-    rgba(139, 90, 43, 0.1) 75%
-  );
+  background: linear-gradient(45deg, rgba(139,90,43,0.1) 25%, transparent 25%, transparent 75%, rgba(139,90,43,0.1) 75%);
   background-size: 10px 10px;
   opacity: 0.5;
   border-radius: 25px;
@@ -98,76 +242,58 @@ section {
   transform: translateZ(-1px);
 }
 
-/* SVG Icon */
 .wooden-cart-button svg {
   width: 24px;
   height: 24px;
   margin-right: 10px;
-  fill: #5c4033; /* Dark brown color for icon */
+  fill: #5c4033;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   transform: translateZ(10px);
 }
 
-/* Text */
 .button-text {
   position: relative;
   z-index: 1;
-  color: #5c4033; /* Dark brown color for text */
+  color: #5c4033;
   font-family: Arial, sans-serif;
   font-weight: bold;
   font-size: 16px;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   transform: translateZ(10px);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
 }
 
-/* Hover State */
 .wooden-cart-button:hover {
   transform: perspective(500px) rotateX(0deg) translateY(-3px);
-  box-shadow: inset 0 6px 12px rgba(255, 255, 255, 0.6),
-    inset 0 -6px 12px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 6px 12px rgba(255,255,255,0.6),
+    inset 0 -6px 12px rgba(0,0,0,0.25), 0 8px 20px rgba(0,0,0,0.35);
   background: linear-gradient(to bottom, #f5e0c0, #e0c49c);
 }
 
 .wooden-cart-button:hover svg {
   transform: translateZ(15px) scale(1.2) rotate(5deg);
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
 }
 
 .wooden-cart-button:hover .button-text {
   transform: translateZ(15px) translateX(5px);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
-/* Active/Clicked State */
 .wooden-cart-button:active {
   transform: perspective(500px) rotateX(2deg) translateY(2px);
-  box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.3),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 3px 6px rgba(255,255,255,0.3),
+    inset 0 -3px 6px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.2);
   background: linear-gradient(to bottom, #e0c49c, #c19a6b);
 }
 
 .wooden-cart-button:active svg {
   transform: translateZ(5px) scale(0.9) rotate(-5deg);
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
 }
 
 .wooden-cart-button:active .button-text {
   transform: translateZ(5px) translateY(1px);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
-
-nav {
-  display: flex;
-  justify-content: space-between;
-}
-
-nav button {
-  padding: 12px 16px;
-}
-
-.filter {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+nav button.active {
+  background-color: brown;
 }
